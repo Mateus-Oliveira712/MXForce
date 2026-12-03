@@ -1,0 +1,288 @@
+﻿@model MXForce.MVC.Models.ProdutoViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Produto";
+}
+
+<style>
+    .cadastro-container {
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .cadastro-titulo {
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .cadastro-subtitulo {
+        color: #aaaaaa;
+        margin-bottom: 25px;
+    }
+
+    .cadastro-card {
+        background: #191919;
+        border: 1px solid #333333;
+        border-top: 4px solid #dc0000;
+        border-radius: 10px;
+        padding: 30px;
+        color: #ffffff;
+    }
+
+    .cadastro-card label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .campo {
+        margin-bottom: 20px;
+    }
+
+    .cadastro-card input,
+    .cadastro-card textarea,
+    .cadastro-card select {
+        width: 100%;
+        background: #252525;
+        border: 1px solid #444444;
+        color: #ffffff;
+        padding: 12px;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    .cadastro-card input:focus,
+    .cadastro-card textarea:focus,
+    .cadastro-card select:focus {
+        outline: none;
+        border-color: #dc0000;
+    }
+
+    .cadastro-card textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .cadastro-precos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .btn-cadastrar {
+        background: #dc0000;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 15px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+
+    .btn-cadastrar:hover {
+        background: #a80000;
+    }
+
+    .btn-voltar {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #cccccc;
+        text-decoration: none;
+    }
+
+    .btn-voltar:hover {
+        color: #ff3333;
+    }
+
+    .texto-opcional {
+        color: #aaaaaa;
+        font-size: 12px;
+    }
+
+    .cadastro-fundo {
+        background: #111111;
+        padding: 15px;
+        min-height: 80vh;
+    }
+
+    @@media (max-width: 600px) {
+        .cadastro-precos {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .cadastro-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="cadastro-fundo">
+
+    <div class="cadastro-container">
+
+        <h1 class="cadastro-titulo">
+            Cadastrar Produto
+        </h1>
+
+        <p class="cadastro-subtitulo">
+            Adicione um novo produto à loja MX Force.
+        </p>
+
+        <div class="cadastro-card">
+
+            <form asp-controller="Admin"
+                  asp-action="CadastrarProduto"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger">
+                </div>
+
+                <div class="campo">
+
+                    <label asp-for="Nome">
+                        Nome do produto
+                    </label>
+
+                    <input asp-for="Nome"
+                           placeholder="Ex.: Capacete Motocross"
+                           required />
+
+                    <span asp-validation-for="Nome"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="campo">
+
+                    <label asp-for="Descricao">
+                        Descrição
+                    </label>
+
+                    <textarea asp-for="Descricao"
+                              placeholder="Descreva o produto..."
+                              required></textarea>
+
+                </div>
+
+                <div class="campo">
+
+                    <label asp-for="Categoria">
+                        Categoria
+                    </label>
+
+                    <select asp-for="Categoria" required>
+
+                        <option value="">
+                            Selecione a categoria
+                        </option>
+
+                        <option value="Equipamentos">
+                            Equipamentos
+                        </option>
+
+                        <option value="Peças">
+                            Peças
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="cadastro-precos">
+
+                    <div class="campo">
+
+                        <label asp-for="Preco">
+                            Preço normal (R$)
+                        </label>
+
+                        <input asp-for="Preco"
+                               type="text"
+                               inputmode="decimal"
+                               placeholder="Ex.: 299,90"
+                               required />
+
+                        <span asp-validation-for="Preco"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label asp-for="PrecoPromocional">
+                            Preço promocional (R$)
+                        </label>
+
+                        <input asp-for="PrecoPromocional"
+                               type="text"
+                               inputmode="decimal"
+                               placeholder="Ex.: 249,90" />
+
+                        <span class="texto-opcional">
+                            Deixe vazio caso não esteja em promoção.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label asp-for="Estoque">
+                        Quantidade em estoque
+                    </label>
+
+                    <input asp-for="Estoque"
+                           type="number"
+                           min="0"
+                           step="1"
+                           required />
+
+                </div>
+
+                <div class="campo">
+
+                    <label asp-for="ImagemUrl">
+                        URL da imagem
+                    </label>
+
+                    <input asp-for="ImagemUrl"
+                           type="url"
+                           placeholder="https://..."
+                           required />
+
+                </div>
+
+                <button type="submit"
+                        class="btn-cadastrar">
+
+                    + Cadastrar Produto
+
+                </button>
+
+            </form>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn-voltar">
+
+                Voltar ao painel administrativo
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

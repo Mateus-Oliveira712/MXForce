@@ -1,0 +1,363 @@
+﻿
+@{
+    var titulo = ViewData["Title"] ?? "Início";
+    var usuarioLogado = Context.Session.GetInt32("UsuarioId");
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@titulo - MX Force</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .mx-topo {
+            background-color: #111111;
+            border-bottom: 4px solid #d00000;
+        }
+
+        .mx-logo {
+            color: white !important;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .mx-logo span {
+            color: #e00000;
+        }
+
+        .mx-menu .nav-link {
+            color: white !important;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin: 0 6px;
+        }
+
+        .mx-menu .nav-link:hover {
+            color: #ff3434 !important;
+        }
+
+        .mx-busca {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .mx-busca input {
+            border: none;
+            border-radius: 6px 0 0 6px;
+        }
+
+        .mx-busca button {
+            background-color: #d00000;
+            color: white;
+            border: none;
+            border-radius: 0 6px 6px 0;
+            font-weight: bold;
+        }
+
+        .mx-busca button:hover {
+            background-color: #a00000;
+        }
+
+        .mx-acoes a,
+        .mx-acoes .mx-sair {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .mx-acoes a:hover,
+        .mx-acoes .mx-sair:hover {
+            color: #ff3434;
+        }
+
+        .mx-sair {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .mx-faixa {
+            background-color: #d00000;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .mx-conteudo {
+            min-height: 65vh;
+        }
+
+        .mx-rodape {
+            background-color: #111111;
+            color: #dddddd;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .mx-rodape h5 {
+            color: white;
+            font-weight: 900;
+        }
+
+        .mx-rodape p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .mx-rodape .destaque {
+            color: #ff3434;
+        }
+
+        @@media (max-width: 991px) {
+            .mx-busca {
+                max-width: 100%;
+                margin: 15px 0;
+            }
+
+            .mx-acoes {
+                margin: 15px 0;
+                flex-wrap: wrap;
+            }
+
+            .mx-acoes a,
+            .mx-acoes .mx-sair {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU SUPERIOR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark mx-topo">
+
+            <div class="container-fluid px-4">
+
+                <!-- LOGO -->
+                <a class="navbar-brand mx-logo"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    MX <span>FORCE</span>
+                </a>
+
+                <!-- MENU MOBILE -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuMX"
+                        aria-controls="menuMX"
+                        aria-expanded="false"
+                        aria-label="Abrir menu">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuMX">
+
+                    <!-- LINKS -->
+                    <ul class="navbar-nav mx-menu me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Início
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Produtos"
+                               asp-action="Equipamentos">
+                                Equipamentos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Produtos"
+                               asp-action="Pecas">
+                                Peças
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Produtos"
+                               asp-action="Promocoes">
+                                Promoções
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <!-- BARRA DE PESQUISA -->
+                    <form class="d-flex mx-busca"
+                          asp-controller="Produtos"
+                          asp-action="Buscar"
+                          method="get">
+
+                        <input class="form-control"
+                               type="search"
+                               name="termo"
+                               placeholder="Buscar produtos..."
+                               aria-label="Buscar produtos" />
+
+                        <button class="btn px-3"
+                                type="submit">
+                            Buscar
+                        </button>
+                    </form>
+
+                    <!-- CONTA E CARRINHO -->
+                    <div class="mx-acoes d-flex align-items-center">
+
+                        @if (usuarioLogado.HasValue)
+                        {
+                            <!-- CLIENTE LOGADO -->
+                            <span class="text-white fw-bold ms-3"
+                                  style="font-size:14px;">
+                                👤 Minha Conta
+                            </span>
+
+                            <form asp-controller="Conta"
+                                  asp-action="Sair"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="mx-sair">
+                                    Sair
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <!-- CLIENTE NÃO LOGADO -->
+                            <a asp-controller="Conta"
+                               asp-action="Login">
+                                Entrar
+                            </a>
+
+                            <a asp-controller="Conta"
+                               asp-action="Cadastro">
+                                Cadastrar
+                            </a>
+                        }
+
+                        <!-- CARRINHO SEMPRE VISÍVEL -->
+                        <a asp-controller="Carrinho"
+                           asp-action="Index">
+                            🛒 Carrinho
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- FAIXA PROMOCIONAL -->
+        <div class="mx-faixa">
+            🏍️ MX FORCE — EQUIPAMENTOS E PEÇAS
+            PARA QUEM VIVE O MOTOCROSS!
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main role="main" class="mx-conteudo">
+        @RenderBody()
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="mx-rodape">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-md-4">
+                    <h5>
+                        MX <span class="destaque">FORCE</span>
+                    </h5>
+
+                    <p>
+                        Sua loja virtual de equipamentos,
+                        acessórios e peças para motocross.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Departamentos</h5>
+
+                    <p>Equipamentos</p>
+                    <p>Peças para motos</p>
+                    <p>Promoções especiais</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Atendimento</h5>
+
+                    <p>MX Force - Loja Virtual</p>
+                    <p>Projeto escolar em ASP.NET Core MVC</p>
+                    <p>Pagamento demonstrativo</p>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary my-4" />
+
+            <div class="text-center">
+                <p>
+                    © @DateTime.Now.Year MX Force.
+                    Todos os direitos reservados.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

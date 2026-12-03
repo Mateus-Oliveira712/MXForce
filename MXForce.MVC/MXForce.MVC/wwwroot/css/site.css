@@ -1,0 +1,130 @@
+
+/* MX FORCE - IDENTIDADE VISUAL */
+
+body {
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+}
+
+.hero-mx {
+    background: linear-gradient( 135deg, #111111, #343434, #a50000 );
+    color: white;
+    padding: 110px 20px;
+}
+
+    .hero-mx h1 {
+        font-size: 64px;
+        font-weight: 900;
+        letter-spacing: 5px;
+    }
+
+    .hero-mx h2 {
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    .hero-mx p {
+        font-size: 18px;
+        margin: 25px 0;
+    }
+
+.titulo-secao {
+    color: #111;
+    font-weight: 900;
+    border-left: 6px solid #d00000;
+    padding-left: 15px;
+    margin-bottom: 30px;
+}
+
+.produto-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+    .produto-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px #0002;
+    }
+
+    .produto-card img {
+        height: 230px;
+        object-fit: contain;
+        background: white;
+        padding: 15px;
+    }
+
+    .produto-card h5 {
+        font-weight: bold;
+    }
+
+.preco {
+    color: #d00000;
+    font-weight: 900;
+}
+
+.btn-danger {
+    background-color: #d00000;
+    border: none;
+    font-weight: bold;
+}
+
+    .btn-danger:hover {
+        background-color: #a00000;
+    }
+
+
+
+
+/* PÁGINAS DE PRODUTOS MX FORCE */
+
+.produto-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .produto-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .produto-card img {
+        width: 100%;
+        height: 230px;
+        object-fit: contain;
+        padding: 15px;
+        background: #ffffff;
+    }
+
+    .produto-card .card-title {
+        font-size: 17px;
+        font-weight: 800;
+        color: #111111;
+    }
+
+.preco {
+    color: #d00000;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.titulo-secao {
+    border-left: 6px solid #d00000;
+    padding-left: 15px;
+    color: #111111;
+    font-weight: 900;
+}
+
+.produto-card .btn-danger {
+    background-color: #d00000;
+    border-color: #d00000;
+    font-weight: bold;
+}
+
+    .produto-card .btn-danger:hover {
+        background-color: #a00000;
+    }

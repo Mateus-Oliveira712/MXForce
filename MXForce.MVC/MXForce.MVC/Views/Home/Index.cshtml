@@ -1,0 +1,156 @@
+﻿@model List<MXForce.MVC.Models.ProdutoViewModel>
+
+@{
+    ViewData["Title"] = "Início";
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+}
+
+<!-- BANNER PRINCIPAL -->
+<section class="hero-mx">
+    <div class="container text-center">
+
+        <h1>MX FORCE</h1>
+
+        <h2>DOMINE QUALQUER TERRENO</h2>
+
+        <p>
+            Equipamentos, peças e acessórios para
+            quem vive a emoção do motocross!
+        </p>
+
+        <a href="#produtos"
+           class="btn btn-danger btn-lg">
+            VER PRODUTOS
+        </a>
+
+    </div>
+</section>
+
+<!-- PRODUTOS -->
+<div class="container my-5" id="produtos">
+
+    <h2 class="titulo-secao">
+        PRODUTOS EM DESTAQUE
+    </h2>
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Sucesso"]
+        </div>
+    }
+
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.Erro
+        </div>
+    }
+
+    <div class="row g-4">
+
+        @foreach (var produto in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="card produto-card h-100">
+
+                    <!-- IMAGEM -->
+                    @if (!string.IsNullOrWhiteSpace(produto.ImagemUrl))
+                    {
+                        <img src="@produto.ImagemUrl"
+                             class="card-img-top"
+                             alt="@produto.Nome" />
+                    }
+                    else
+                    {
+                        <div class="text-center bg-light p-5">
+                            🏍️
+                        </div>
+                    }
+
+                    <div class="card-body d-flex flex-column">
+
+                        <!-- NOME -->
+                        <h5 class="card-title fw-bold">
+                            @produto.Nome
+                        </h5>
+
+                        <!-- CATEGORIA -->
+                        <p class="text-muted">
+                            @produto.Categoria
+                        </p>
+
+                        <!-- PREÇO ANTIGO -->
+                        @if (produto.PrecoPromocional.HasValue &&
+                             produto.PrecoPromocional.Value < produto.Preco)
+                        {
+                            <p class="text-muted
+                                text-decoration-line-through mb-1">
+                                @produto.Preco.ToString("C", cultura)
+                            </p>
+                        }
+
+                        <!-- PREÇO FINAL -->
+                        <h4 class="preco mt-auto">
+                            @produto.PrecoFinal.ToString("C", cultura)
+                        </h4>
+
+                        <!-- BOTÃO COMPRAR -->
+                        @if (produto.Estoque > 0)
+                        {
+                            <span class="text-success mb-2">
+                                Em estoque
+                            </span>
+
+                            <form asp-controller="Carrinho"
+                                  asp-action="Adicionar"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="produtoId"
+                                       value="@produto.Id" />
+
+                                <button type="submit"
+                                        class="btn btn-danger w-100">
+                                    🛒 COMPRAR
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-danger mb-2">
+                                Produto esgotado
+                            </span>
+
+                            <button class="btn btn-secondary w-100"
+                                    disabled>
+                                ESGOTADO
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    @if (!Model.Any() && ViewBag.Erro == null)
+    {
+        <div class="alert alert-light text-center mt-4">
+            Nenhum produto disponível no momento.
+        </div>
+    }
+
+</div>

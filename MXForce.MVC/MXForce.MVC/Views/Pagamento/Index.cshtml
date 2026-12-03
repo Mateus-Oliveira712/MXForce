@@ -1,0 +1,132 @@
+﻿@model MXForce.MVC.Models.PagamentoViewModel
+
+@{
+    ViewData["Title"] = "Pagamento";
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+}
+
+<div class="container my-5">
+
+    <h1 class="titulo-secao">
+        FINALIZAR COMPRA
+    </h1>
+
+    <div class="row g-4">
+
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        FORMA DE PAGAMENTO
+                    </h3>
+
+                    <form asp-controller="Pagamento"
+                          asp-action="Finalizar"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="form-check border rounded p-3 ps-5 mb-3">
+                            <input asp-for="FormaPagamento"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="Pix"
+                                   id="pix" />
+                            <label for="pix" class="form-check-label">
+                                PIX
+                            </label>
+                        </div>
+
+                        <div class="form-check border rounded p-3 ps-5 mb-3">
+                            <input asp-for="FormaPagamento"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="Boleto"
+                                   id="boleto" />
+                            <label for="boleto" class="form-check-label">
+                                BOLETO BANCÁRIO
+                            </label>
+                        </div>
+
+                        <div class="form-check border rounded p-3 ps-5 mb-3">
+                            <input asp-for="FormaPagamento"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="Visa"
+                                   id="visa" />
+                            <label for="visa" class="form-check-label">
+                                CARTÃO VISA
+                            </label>
+                        </div>
+
+                        <div class="form-check border rounded p-3 ps-5 mb-3">
+                            <input asp-for="FormaPagamento"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="Mastercard"
+                                   id="mastercard" />
+                            <label for="mastercard" class="form-check-label">
+                                CARTÃO MASTERCARD
+                            </label>
+                        </div>
+
+                        <span asp-validation-for="FormaPagamento"
+                              class="text-danger"></span>
+
+
+                        <button type="submit"
+                                class="btn btn-danger w-100 py-3 fw-bold">
+                            CONFIRMAR PEDIDO
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold">
+                        RESUMO DA COMPRA
+                    </h4>
+
+                    <hr />
+
+                    @foreach (var item in Model.Itens)
+                    {
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>
+                                @item.Nome
+                                (x@item.Quantidade)
+                            </span>
+                            <strong>
+                                @item.Subtotal.ToString("C", cultura)
+                            </strong>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <h4>TOTAL</h4>
+                        <h4 class="text-danger fw-bold">
+                            @Model.Total.ToString("C", cultura)
+                        </h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

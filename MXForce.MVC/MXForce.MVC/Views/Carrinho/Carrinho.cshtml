@@ -1,0 +1,174 @@
+﻿@model List<MXForce.MVC.Models.CarrinhoItemViewModel>
+
+@{
+    ViewData["Title"] = "Carrinho";
+    var total = Model.Sum(x => x.Subtotal);
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+}
+
+<div class="container my-5">
+
+    <h1 class="titulo-secao">
+        MEU CARRINHO
+    </h1>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Sucesso"]
+        </div>
+    }
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+
+            <h3>Seu carrinho está vazio!</h3>
+
+            <p class="text-muted">
+                Escolha seus produtos favoritos
+                para motocross.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger mt-3">
+                CONTINUAR COMPRANDO
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered
+                align-middle bg-white">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Produto</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Subtotal</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+
+                                    @if (!string.IsNullOrWhiteSpace(
+                                        item.ImagemUrl))
+                                    {
+                                        <img src="@item.ImagemUrl"
+                                             alt="@item.Nome"
+                                             style="width:80px;
+                                        height:80px;
+                                        object-fit:contain;" />
+                                    }
+
+                                    <strong>@item.Nome</strong>
+                                </div>
+                            </td>
+
+                            <td>
+                                @item.PrecoUnitario.ToString("C", cultura)
+                            </td>
+
+                            <td>
+                                @item.Quantidade
+                            </td>
+
+                            <td class="fw-bold text-danger">
+                                @item.Subtotal.ToString("C", cultura)
+                            </td>
+
+                            <td>
+                                <form asp-controller="Carrinho"
+                                      asp-action="Remover"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="produtoId"
+                                           value="@item.ProdutoId" />
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm">
+                                        Remover
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="row justify-content-end mt-4">
+            <div class="col-md-5">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <h4 class="fw-bold">
+                            RESUMO DO PEDIDO
+                        </h4>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <span>Total:</span>
+
+                            <strong class="text-danger fs-4">
+                                @total.ToString("C", cultura)
+                            </strong>
+                        </div>
+
+                        <a asp-controller="Pagamento"
+                           asp-action="Index"
+                           class="btn btn-danger w-100 mt-4">
+                            FINALIZAR COMPRA
+                        </a>
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-outline-dark w-100 mt-2">
+                            CONTINUAR COMPRANDO
+                        </a>
+
+                        <form asp-controller="Carrinho"
+                              asp-action="Limpar"
+                              method="post"
+                              class="mt-2">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-outline-secondary w-100">
+                                LIMPAR CARRINHO
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+
+</div>

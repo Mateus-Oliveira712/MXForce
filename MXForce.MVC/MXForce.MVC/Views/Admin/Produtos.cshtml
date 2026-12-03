@@ -1,0 +1,506 @@
+﻿@model List<MXForce.MVC.Models.ProdutoViewModel>
+
+@{
+    ViewData["Title"] = "Produtos - Administração";
+}
+
+<style>
+    .produtos-admin {
+        max-width: 1250px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .produtos-topo {
+        background: #151515;
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        border-bottom: 5px solid #d00000;
+        margin-bottom: 25px;
+    }
+
+        .produtos-topo h1 {
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .produtos-topo span {
+            color: #ef3333;
+        }
+
+    .produtos-acoes {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .produtos-botao {
+        display: inline-block;
+        background: #d00000;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .produtos-botao:hover {
+            background: #a80000;
+            color: white;
+        }
+
+    .produtos-voltar {
+        background: #222;
+    }
+
+        .produtos-voltar:hover {
+            background: #444;
+        }
+
+    .produtos-tabela-container {
+        background: white;
+        border-radius: 12px;
+        overflow-x: auto;
+        border: 1px solid #ddd;
+    }
+
+    .produtos-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 950px;
+    }
+
+        .produtos-tabela th {
+            background: #202020;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .produtos-tabela td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .produtos-tabela tr:hover {
+            background: #fafafa;
+        }
+
+    .produto-imagem {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+        border-radius: 7px;
+        background: #f3f3f3;
+    }
+
+    .produto-promocao {
+        color: #00863c;
+        font-weight: bold;
+    }
+
+    .produto-preco-antigo {
+        color: #888;
+        text-decoration: line-through;
+        font-size: 13px;
+    }
+
+    .produto-esgotado {
+        color: #d00000;
+        font-weight: bold;
+    }
+
+    .produto-vazio {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+
+    /* AÇÕES DOS PRODUTOS */
+
+    .produto-acoes {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+        .produto-acoes form {
+            margin: 0;
+        }
+
+    /* BOTÃO EDITAR */
+
+    .produto-btn-editar {
+        display: inline-block;
+        background: #d00000;
+        color: white;
+        padding: 9px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: 0.2s;
+    }
+
+        .produto-btn-editar:hover {
+            background: #a80000;
+            color: white;
+        }
+
+    /* BOTÃO EXCLUIR */
+
+    .produto-btn-excluir {
+        display: inline-block;
+        background: #222;
+        color: white;
+        padding: 9px 15px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: 0.2s;
+    }
+
+        .produto-btn-excluir:hover {
+            background: #a80000;
+            color: white;
+        }
+
+    /* JANELA DE CONFIRMAÇÃO */
+
+    .excluir-modal {
+        width: 90%;
+        max-width: 450px;
+        padding: 30px;
+        border: none;
+        border-radius: 12px;
+        border-top: 5px solid #d00000;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    }
+
+        .excluir-modal::backdrop {
+            background: rgba(0,0,0,0.65);
+        }
+
+        .excluir-modal h2 {
+            color: #d00000;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+    .excluir-modal-aviso {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .excluir-modal-acoes {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .excluir-cancelar {
+        background: #222;
+        color: white;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .excluir-confirmar {
+        background: #d00000;
+        color: white;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .excluir-confirmar:hover {
+            background: #a80000;
+        }
+</style>
+
+<div class="produtos-admin">
+
+    <div class="produtos-topo">
+
+        <h1>MX <span>FORCE</span> | PRODUTOS</h1>
+
+        <p class="mb-0">
+            Gerenciamento dos produtos cadastrados
+        </p>
+
+    </div>
+
+    <div class="produtos-acoes">
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="produtos-botao produtos-voltar">
+
+            ← Voltar ao painel
+
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="CadastrarProduto"
+           class="produtos-botao">
+
+            + Cadastrar produto
+
+        </a>
+
+    </div>
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Sucesso"]
+        </div>
+    }
+
+    <div class="produtos-tabela-container">
+
+        <table class="produtos-tabela">
+
+            <thead>
+
+                <tr>
+                    <th>Imagem</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Ações</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6"
+                            class="produto-vazio">
+
+                            Nenhum produto encontrado.
+
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var produto in Model)
+                    {
+                        <tr>
+
+                            <td>
+
+                                @if (!string.IsNullOrWhiteSpace(produto.ImagemUrl))
+                                {
+                                    <img src="@produto.ImagemUrl"
+                                         alt="@produto.Nome"
+                                         class="produto-imagem" />
+                                }
+                                else
+                                {
+                                    <span>Sem imagem</span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <strong>@produto.Nome</strong>
+
+                                <div class="text-muted small">
+                                    Código: @produto.Id
+                                </div>
+
+                            </td>
+
+                            <td>
+                                @produto.Categoria
+                            </td>
+
+                            <td>
+
+                                @if (produto.PrecoPromocional.HasValue
+                                    && produto.PrecoPromocional.Value < produto.Preco)
+                                {
+                                    <div class="produto-preco-antigo">
+                                        @produto.Preco.ToString("C")
+                                    </div>
+
+                                    <div class="produto-promocao">
+                                        @produto.PrecoPromocional.Value.ToString("C")
+                                    </div>
+                                }
+                                else
+                                {
+                                    <strong>
+                                        @produto.Preco.ToString("C")
+                                    </strong>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @if (produto.Estoque <= 0)
+                                {
+                                    <span class="produto-esgotado">
+                                        Esgotado
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span>
+                                        @produto.Estoque unidades
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="produto-acoes">
+
+                                    <!-- BOTÃO EDITAR -->
+
+                                    <a asp-controller="Admin"
+                                       asp-action="EditarProduto"
+                                       asp-route-id="@produto.Id"
+                                       class="produto-btn-editar">
+
+                                        ✎ Editar
+
+                                    </a>
+
+                                    <!-- BOTÃO EXCLUIR -->
+
+                                    <button type="button"
+                                            class="produto-btn-excluir"
+                                            data-id="@produto.Id"
+                                            data-nome="@produto.Nome"
+                                            onclick="abrirConfirmacao(this)">
+
+                                        Excluir
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- JANELA DE CONFIRMAÇÃO -->
+
+<dialog id="modalExcluir"
+        class="excluir-modal"
+        aria-labelledby="tituloExcluir">
+
+    <h2 id="tituloExcluir">
+        Excluir produto?
+    </h2>
+
+    <p>
+        Tem certeza de que deseja excluir o produto
+        <strong id="nomeProdutoExcluir"></strong>?
+    </p>
+
+    <p class="excluir-modal-aviso">
+        Essa ação não poderá ser desfeita.
+        Produtos vinculados a pedidos não poderão
+        ser excluídos.
+    </p>
+
+    <form asp-controller="Admin"
+          asp-action="ExcluirProduto"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="id"
+               id="idProdutoExcluir" />
+
+        <div class="excluir-modal-acoes">
+
+            <button type="button"
+                    class="excluir-cancelar"
+                    onclick="fecharConfirmacao()">
+
+                Cancelar
+
+            </button>
+
+            <button type="submit"
+                    class="excluir-confirmar">
+
+                Confirmar exclusão
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<script>
+    function abrirConfirmacao(botao) {
+
+        const id = botao.dataset.id;
+        const nome = botao.dataset.nome;
+
+        document.getElementById(
+            "idProdutoExcluir").value = id;
+
+        document.getElementById(
+            "nomeProdutoExcluir").textContent = nome;
+
+        document.getElementById(
+            "modalExcluir").showModal();
+    }
+
+    function fecharConfirmacao() {
+
+        document.getElementById(
+            "modalExcluir").close();
+    }
+</script>

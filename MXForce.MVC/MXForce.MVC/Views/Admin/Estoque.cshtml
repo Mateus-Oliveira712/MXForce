@@ -1,0 +1,253 @@
+﻿@model List<MXForce.MVC.Models.ProdutoViewModel>
+
+@{
+    ViewData["Title"] = "Estoque - Administração";
+
+    var totalProdutos = Model.Count;
+    var totalUnidades = Model.Sum(p => p.Estoque);
+    var produtosEsgotados = Model.Count(p => p.Estoque <= 0);
+    var estoqueBaixo = Model.Count(p =>
+        p.Estoque > 0 && p.Estoque <= 10);
+}
+
+<style>
+    .estoque-pagina {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .estoque-topo {
+        background: #151515;
+        color: white;
+        padding: 28px;
+        border-radius: 12px;
+        border-bottom: 5px solid #d00000;
+        margin-bottom: 25px;
+    }
+
+        .estoque-topo h1 {
+            font-weight: 900;
+            margin: 0 0 8px;
+        }
+
+            .estoque-topo h1 span {
+                color: #ef3333;
+            }
+
+    .estoque-resumo {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .estoque-card {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        border-bottom: 4px solid #d00000;
+    }
+
+        .estoque-card strong {
+            display: block;
+            font-size: 30px;
+            color: #151515;
+        }
+
+        .estoque-card span {
+            color: #666;
+            font-size: 14px;
+        }
+
+    .estoque-tabela-container {
+        overflow-x: auto;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+    }
+
+    .estoque-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+        .estoque-tabela th {
+            background: #202020;
+            color: white;
+            text-align: left;
+            padding: 16px;
+        }
+
+        .estoque-tabela td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .estoque-tabela tbody tr:hover {
+            background: #fafafa;
+        }
+
+    .estoque-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .status-disponivel {
+        background: #e0f5e7;
+        color: #176b35;
+    }
+
+    .status-baixo {
+        background: #fff0cf;
+        color: #8a5700;
+    }
+
+    .status-esgotado {
+        background: #ffe0e0;
+        color: #b00000;
+    }
+
+    .estoque-voltar {
+        display: inline-block;
+        background: #222;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+        .estoque-voltar:hover {
+            background: #d00000;
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+        .estoque-resumo {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<div class="estoque-pagina">
+
+    <div class="estoque-topo">
+        <h1>MX <span>FORCE</span> | ESTOQUE</h1>
+        <p class="mb-0">
+            Acompanhe a quantidade disponível de cada produto.
+        </p>
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="estoque-voltar">
+        ← Voltar ao painel
+    </a>
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
+
+    <div class="estoque-resumo">
+
+        <div class="estoque-card">
+            <strong>@totalProdutos</strong>
+            <span>Produtos cadastrados</span>
+        </div>
+
+        <div class="estoque-card">
+            <strong>@totalUnidades</strong>
+            <span>Unidades em estoque</span>
+        </div>
+
+        <div class="estoque-card">
+            <strong>@estoqueBaixo</strong>
+            <span>Estoque baixo</span>
+        </div>
+
+        <div class="estoque-card">
+            <strong>@produtosEsgotados</strong>
+            <span>Produtos esgotados</span>
+        </div>
+
+    </div>
+
+    <div class="estoque-tabela-container">
+
+        <table class="estoque-tabela">
+
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-center p-4">
+                            Nenhum produto encontrado.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var produto in Model)
+                    {
+                        <tr>
+                            <td>@produto.Id</td>
+
+                            <td>
+                                <strong>@produto.Nome</strong>
+                            </td>
+
+                            <td>
+                                @produto.Estoque unidades
+                            </td>
+
+                            <td>
+                                @if (produto.Estoque <= 0)
+                                {
+                                    <span class="estoque-status status-esgotado">
+                                        Esgotado
+                                    </span>
+                                }
+                                else if (produto.Estoque <= 10)
+                                {
+                                    <span class="estoque-status status-baixo">
+                                        Estoque baixo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="estoque-status status-disponivel">
+                                        Disponível
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Pedido realizado";
+}
+
+<div class="container my-5">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body text-center p-5">
+
+            <div style="font-size:70px;">
+                ✅
+            </div>
+
+            <h1 class="fw-bold text-success">
+                PEDIDO REALIZADO!
+            </h1>
+
+            <p class="fs-5 mt-3">
+                Sua compra foi registrada com sucesso
+                na MX Force!
+            </p>
+
+            <h4 class="mt-4">
+                Número do pedido:
+                <strong>#@ViewBag.PedidoId</strong>
+            </h4>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger btn-lg mt-3">
+                VOLTAR PARA A LOJA
+            </a>
+
+        </div>
+    </div>
+
+</div>

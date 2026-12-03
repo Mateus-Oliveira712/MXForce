@@ -1,0 +1,154 @@
+﻿@{
+    ViewData["Title"] = "Painel Administrativo";
+}
+
+<style>
+    .admin-pagina {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .admin-cabecalho {
+        background: #151515;
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        border-bottom: 5px solid #d00000;
+        margin-bottom: 25px;
+    }
+
+    .admin-cabecalho h1 {
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .admin-cabecalho h1 span {
+        color: #ef3333;
+    }
+
+    .admin-cabecalho p {
+        color: #bbbbbb;
+        margin: 0;
+    }
+
+    .admin-menu {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .admin-menu a {
+        background: #202020;
+        color: white;
+        text-decoration: none;
+        padding: 22px 12px;
+        text-align: center;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        border-bottom: 4px solid #d00000;
+        transition: 0.2s;
+    }
+
+    .admin-menu a:hover {
+        background: #d00000;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .admin-conteudo {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #dddddd;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .admin-conteudo h2 {
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .admin-botao {
+        display: inline-block;
+        background: #d00000;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    .admin-botao:hover {
+        background: #a80000;
+        color: white;
+    }
+
+    @@media (max-width: 768px) {
+        .admin-menu {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 450px) {
+        .admin-menu {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="admin-pagina">
+
+    <div class="admin-cabecalho">
+        <h1>MX <span>FORCE</span> ADMIN</h1>
+        <p>Gerenciamento da loja de motocross</p>
+    </div>
+
+    <div class="admin-menu">
+
+        <a asp-controller="Admin" asp-action="Produtos">
+            📦 Produtos
+        </a>
+
+        <a asp-controller="Admin" asp-action="Estoque">
+            🏭 Estoque
+        </a>
+
+        <a asp-controller="Admin" asp-action="Promocoes">
+            🏷️ Promoções
+        </a>
+
+        <a asp-controller="Admin" asp-action="CadastrarProduto">
+            ➕ Cadastrar Produto
+        </a>
+
+    </div>
+
+    <div class="admin-conteudo">
+
+        <h2>Bem-vindo ao painel administrativo!</h2>
+
+        <p>
+            Aqui você poderá gerenciar todos os produtos
+            vendidos na MX Force.
+        </p>
+
+        <p>
+            Utilize o menu acima para visualizar os produtos
+            cadastrados, consultar o estoque, acompanhar
+            as promoções ou cadastrar novos produtos.
+        </p>
+
+        <a asp-controller="Admin"
+           asp-action="CadastrarProduto"
+           class="admin-botao">
+            + Cadastrar novo produto
+        </a>
+
+    </div>
+
+</div>
